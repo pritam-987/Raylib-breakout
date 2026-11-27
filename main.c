@@ -41,7 +41,7 @@ int main(void)
     
     Circle circle = {
         .radius = 6,
-        .speed = {.x = 100.0f, .y = 100.0f},
+        .speed = {.x = 200.0f, .y = 200.0f},
         .x = (screenWidth / 2),
         .y = (screenHeight / 2)
     };
@@ -81,17 +81,28 @@ int main(void)
             circle.x += circle.speed.x *dt ;
             circle.y += circle.speed.y *dt ;
 
+            bool collision1 = CheckCollisionCircleRec((Vector2){circle.x, circle.y}, circle.radius, player);
+            if (collision1){
+                circle.speed.y *= -1;
+            }
+
+            for (int i = 0; i < 10; i++){
+                for (int j = 0; j<10; j++){
+                    if (brick[i][j].is_active){
+                        bool collision2 = CheckCollisionCircleRec((Vector2){circle.x, circle.y}, circle.radius, brick[i][j].rec);
+                        if (collision2){
+                            circle.speed.y *= -1;
+                            brick[i][j].is_active = false;
+                        }
+                    }
+                }
+            }
 
             if ((circle.x <= circle.radius) || (circle.x >= (screenWidth - circle.radius))){
                 circle.speed.x *= -1;
             }
 
             if (circle.y <= circle.radius){
-                circle.speed.y *= -1;
-            }
-
-            bool collision1 = CheckCollisionCircleRec((Vector2){circle.x, circle.y}, circle.radius, player);
-            if (collision1){
                 circle.speed.y *= -1;
             }
 
@@ -108,7 +119,7 @@ int main(void)
             DrawRectangle(player.x, player.y, player.width, player.height, RED);
             DrawCircle(circle.x, circle.y, circle.radius, BLUE);
             DrawBricks();
-        if (pause) DrawText("paused", 10,10, 10, BLACK);
+            if (pause) DrawText("paused", 10,10, 15, BLACK);
 
             
         EndDrawing();
