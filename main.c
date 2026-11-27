@@ -1,34 +1,61 @@
 #include "include/raylib.h"
 
+typedef struct{
+    float radius;
+    int x;
+    int y;
+    float speed;
+
+}Circle;
+
+typedef struct{
+    Rectangle rec;
+    bool is_active;
+}Bricks;
+
+
+Bricks brick[10][10] = {0};
+
+void DrawBricks(void);
+void InitBricks(void);
+
 int main(void)
-{
+    {
 
-const int screenWidth = 800;
-const int screenHeight = 600;
-int  velocity = 0;
-bool pause = false;
+    const int screenWidth = 800;
+    const int screenHeight = 600;
+    float velocity = 0;
+    bool pause = false;
 
-InitWindow(screenWidth, screenHeight, "fighting game");
+    InitWindow(screenWidth, screenHeight, "breakout");
 
-SetTargetFPS(60);
+    SetTargetFPS(60);
 
 
-Rectangle player = {
+    Rectangle player = {
         .x = (screenWidth / 2),
         .y =  590,
         .width = 50,
         .height = 15
+        };
+    
+    Circle circle = {
+        .radius = 6,
+        .speed = 40,
+        .x = 100,
+        .y = 100
     };
 
-// Main game loop
-while (!WindowShouldClose())
-{
-    float dt = GetFrameTime();
-            
-    // Update
-        if (IsKeyDown(KEY_A)) velocity -= 5 ;
-        if (IsKeyDown(KEY_D)) velocity += 5 ;
 
+    InitBricks();
+
+    // Main game loop
+    while (!WindowShouldClose())
+    {
+        float dt = GetFrameTime();
+        
+        if (IsKeyDown(KEY_A)) velocity -= 500.0f *dt; 
+        if (IsKeyDown(KEY_D)) velocity += 500.0f *dt;
         player.x += velocity * dt;
 
         if (player.x + player.width >= screenWidth){
@@ -41,20 +68,56 @@ while (!WindowShouldClose())
             player.x = 0;
         }
 
+        if ((!IsKeyDown(KEY_A)) && (!IsKeyDown(KEY_D))) {
+            velocity *= 0.0;
+        }
 
 
-    // Draw
-    BeginDrawing();
 
-        ClearBackground(RAYWHITE);
+        // Draw
+        BeginDrawing();
 
-        DrawRectangle(player.x, player.y, player.width, player.height, RED);
+            ClearBackground(RAYWHITE);
 
-    EndDrawing();
-}
+            DrawRectangle(player.x, player.y, player.width, player.height, RED);
+            DrawCircle(circle.x, circle.y, circle.radius, BLUE);
+            DrawBricks();
+
+        EndDrawing();
+    }
 
     CloseWindow();        
 
     return 0;
 }
 
+
+void InitBricks(void){
+    int gap = 5;
+
+    for (int i = 0; i < 10; i++){
+        for (int j = 0; j<10; j++){
+            brick[i][j].rec = (Rectangle){
+                j * (60 + gap) + 30  ,
+                i * ( 10+ gap) + 60,
+                60,10 
+            };
+            brick[i][j].is_active = true;
+        }
+    }
+
+}
+
+
+void DrawBricks(void){
+
+    for (int i = 0; i < 10; i++){
+        for (int j = 0; j<10; j++){
+            if (brick[i][j].is_active){
+                DrawRectangle(brick[i][j].rec.x, brick[i][j].rec.y, brick[i][j].rec.width, brick[i][j].rec.height, GREEN);
+            }
+
+        }
+    }
+
+}
