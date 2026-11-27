@@ -4,7 +4,7 @@ typedef struct{
     float radius;
     int x;
     int y;
-    float speed;
+    Vector2 speed;
 
 }Circle;
 
@@ -25,7 +25,7 @@ int main(void)
     const int screenWidth = 800;
     const int screenHeight = 600;
     float velocity = 0;
-    bool pause = false;
+    bool pause = true;
 
     InitWindow(screenWidth, screenHeight, "breakout");
 
@@ -33,7 +33,7 @@ int main(void)
 
 
     Rectangle player = {
-        .x = (screenWidth / 2),
+        .x = (screenWidth / 2.0f),
         .y =  590,
         .width = 50,
         .height = 15
@@ -41,9 +41,9 @@ int main(void)
     
     Circle circle = {
         .radius = 6,
-        .speed = 40,
-        .x = 100,
-        .y = 100
+        .speed = {.x = 100.0f, .y = 100.0f},
+        .x = (screenWidth / 2),
+        .y = (screenHeight / 2)
     };
 
 
@@ -54,22 +54,48 @@ int main(void)
     {
         float dt = GetFrameTime();
         
-        if (IsKeyDown(KEY_A)) velocity -= 500.0f *dt; 
-        if (IsKeyDown(KEY_D)) velocity += 500.0f *dt;
-        player.x += velocity * dt;
+        if (IsKeyPressed(KEY_P)) pause = !pause;
+        else pause;
 
-        if (player.x + player.width >= screenWidth){
-            velocity = 0;
-            player.x = screenWidth - player.width;
-        }
+        if (!pause){
 
-        if (player.x <= 0){
-            velocity = 0;
-            player.x = 0;
-        }
 
-        if ((!IsKeyDown(KEY_A)) && (!IsKeyDown(KEY_D))) {
-            velocity *= 0.0;
+            if (IsKeyDown(KEY_A)) velocity -= 1500.0f *dt; 
+            if (IsKeyDown(KEY_D)) velocity += 1500.0f *dt;
+            player.x += velocity * dt;
+
+            if (player.x + player.width >= screenWidth){
+                velocity = 0;
+                player.x = screenWidth - player.width;
+            }
+
+            if (player.x <= 0){
+                velocity = 0;
+                player.x = 0;
+            }
+
+            if ((!IsKeyDown(KEY_A)) && (!IsKeyDown(KEY_D))) {
+                velocity *= 0.0;
+            }
+
+            circle.x += circle.speed.x *dt ;
+            circle.y += circle.speed.y *dt ;
+
+
+            if ((circle.x <= circle.radius) || (circle.x >= (screenWidth - circle.radius))){
+                circle.speed.x *= -1;
+            }
+
+            if (circle.y <= circle.radius){
+                circle.speed.y *= -1;
+            }
+
+            bool collision1 = CheckCollisionCircleRec((Vector2){circle.x, circle.y}, circle.radius, player);
+            if (collision1){
+                circle.speed.y *= -1;
+            }
+
+
         }
 
 
@@ -82,7 +108,9 @@ int main(void)
             DrawRectangle(player.x, player.y, player.width, player.height, RED);
             DrawCircle(circle.x, circle.y, circle.radius, BLUE);
             DrawBricks();
+        if (pause) DrawText("paused", 10,10, 10, BLACK);
 
+            
         EndDrawing();
     }
 
