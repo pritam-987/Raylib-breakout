@@ -19,13 +19,15 @@ Bricks brick[10][10] = {0};
 void DrawBricks(void);
 void InitBricks(void);
 
-int main(void)
-    {
+int main(void){
 
     const int screenWidth = 800;
     const int screenHeight = 600;
+    const int maxBricks = 100;
     float velocity = 0;
     bool pause = true;
+    int score = 0;
+    int lives = 3;
 
     InitWindow(screenWidth, screenHeight, "breakout");
 
@@ -34,7 +36,7 @@ int main(void)
 
     Rectangle player = {
         .x = (screenWidth / 2.0f),
-        .y =  590,
+        .y = 590,
         .width = 50,
         .height = 15
         };
@@ -91,6 +93,7 @@ int main(void)
                     if (brick[i][j].is_active){
                         bool collision2 = CheckCollisionCircleRec((Vector2){circle.x, circle.y}, circle.radius, brick[i][j].rec);
                         if (collision2){
+                            score += 1;
                             circle.speed.y *= -1;
                             brick[i][j].is_active = false;
                         }
@@ -103,7 +106,15 @@ int main(void)
             }
 
             if (circle.y <= circle.radius){
+                circle.y = circle.radius;
                 circle.speed.y *= -1;
+            }
+
+            if (circle.y + circle.radius >= screenHeight){
+                circle.x = (screenWidth / 2);
+                circle.y = (screenHeight / 2);
+                lives -= 1;
+                pause = true;
             }
 
 
@@ -120,7 +131,26 @@ int main(void)
             DrawCircle(circle.x, circle.y, circle.radius, BLUE);
             DrawBricks();
             if (pause) DrawText("paused", 10,10, 15, BLACK);
+            DrawText(TextFormat("%i", score), screenWidth - 20, 10, 15, BLACK);
+            DrawText(TextFormat("lives: %i", lives), screenWidth/2 , 10, 15, BLACK);
 
+            if (lives == 0){
+                DrawText("YOU LOST", screenWidth / 2 , screenHeight / 2, 30, BLACK);
+                player.x = (screenWidth / 2);
+                player.y = 590;
+                velocity = 0;
+                circle.speed.x = 0;
+                circle.speed.y = 0;
+            }
+            
+            if (score == maxBricks) {
+                DrawText("YOU WON", screenWidth / 2 , screenHeight / 2, 30, BLACK);
+                player.x = (screenWidth / 2);
+                player.y = 590;
+                velocity = 0;
+                circle.speed.x = 0;
+                circle.speed.y = 0;
+            }
             
         EndDrawing();
     }
@@ -138,7 +168,7 @@ void InitBricks(void){
         for (int j = 0; j<10; j++){
             brick[i][j].rec = (Rectangle){
                 j * (60 + gap) + 30  ,
-                i * ( 10+ gap) + 60,
+                i * (10+ gap) + 60,
                 60,10 
             };
             brick[i][j].is_active = true;
