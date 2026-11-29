@@ -31,8 +31,11 @@ int main(void){
 
     InitWindow(screenWidth, screenHeight, "breakout");
 
+    InitAudioDevice();
+
     SetTargetFPS(60);
 
+    InitBricks();
 
     Rectangle player = {
         .x = (screenWidth / 2.0f),
@@ -48,8 +51,12 @@ int main(void){
         .y = (screenHeight / 2)
     };
 
+    Sound fail = LoadSound("sounds/fail.wav");
+    Sound won = LoadSound("sounds/powerup.wav");
+    Sound hit = LoadSound("sounds/laser_hit.wav");
+    Sound impact = LoadSound("sounds/impact.wav");
 
-    InitBricks();
+
 
     // Main game loop
     while (!WindowShouldClose())
@@ -57,13 +64,13 @@ int main(void){
         float dt = GetFrameTime();
         
         if (IsKeyPressed(KEY_P)) pause = !pause;
-        else pause;
+        else pause; 
 
         if (!pause){
 
-
             if (IsKeyDown(KEY_A)) velocity -= 1500.0f *dt; 
             if (IsKeyDown(KEY_D)) velocity += 1500.0f *dt;
+
             player.x += velocity * dt;
 
             if (player.x + player.width >= screenWidth){
@@ -86,6 +93,7 @@ int main(void){
             bool collision1 = CheckCollisionCircleRec((Vector2){circle.x, circle.y}, circle.radius, player);
             if (collision1){
                 circle.speed.y *= -1;
+                PlaySound(hit);
             }
 
             for (int i = 0; i < 10; i++){
@@ -93,6 +101,7 @@ int main(void){
                     if (brick[i][j].is_active){
                         bool collision2 = CheckCollisionCircleRec((Vector2){circle.x, circle.y}, circle.radius, brick[i][j].rec);
                         if (collision2){
+                            PlaySound(impact);
                             score += 1;
                             circle.speed.y *= -1;
                             brick[i][j].is_active = false;
@@ -136,6 +145,7 @@ int main(void){
 
             if (lives == 0){
                 DrawText("YOU LOST", screenWidth / 2 , screenHeight / 2, 30, BLACK);
+                PlaySound(fail);
                 player.x = (screenWidth / 2);
                 player.y = 590;
                 velocity = 0;
@@ -145,6 +155,7 @@ int main(void){
             
             if (score == maxBricks) {
                 DrawText("YOU WON", screenWidth / 2 , screenHeight / 2, 30, BLACK);
+                PlaySound(won);
                 player.x = (screenWidth / 2);
                 player.y = 590;
                 velocity = 0;
@@ -154,6 +165,13 @@ int main(void){
             
         EndDrawing();
     }
+
+    UnloadSound(fail);
+    UnloadSound(hit);
+    UnloadSound(won);
+    UnloadSound(impact);
+        
+    CloseAudioDevice();
 
     CloseWindow();        
 
