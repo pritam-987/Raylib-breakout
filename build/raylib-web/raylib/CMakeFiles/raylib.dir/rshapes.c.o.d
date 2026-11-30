@@ -1,0 +1,28 @@
+raylib/CMakeFiles/raylib.dir/rshapes.c.o: \
+  /mnt/d/Developer/raylib-game/breakout/external/raylib/src/rshapes.c \
+  /mnt/d/Developer/raylib-game/breakout/external/raylib/src/raylib.h \
+  /root/emsdk/upstream/emscripten/cache/sysroot/include/compat/stdarg.h \
+  /root/emsdk/upstream/lib/clang/24/include/stdarg.h \
+  /root/emsdk/upstream/emscripten/cache/sysroot/include/stdarg.h \
+  /root/emsdk/upstream/lib/clang/24/include/__stdarg_header_macro.h \
+  /root/emsdk/upstream/lib/clang/24/include/__stdarg___gnuc_va_list.h \
+  /root/emsdk/upstream/lib/clang/24/include/__stdarg_va_list.h \
+  /root/emsdk/upstream/lib/clang/24/include/__stdarg_va_arg.h \
+  /root/emsdk/upstream/lib/clang/24/include/__stdarg___va_copy.h \
+  /root/emsdk/upstream/lib/clang/24/include/__stdarg_va_copy.h \
+  /root/emsdk/upstream/lib/clang/24/include/stdbool.h \
+  /root/emsdk/upstream/emscripten/cache/sysroot/include/stdbool.h \
+  /mnt/d/Developer/raylib-game/breakout/external/raylib/src/config.h \
+  /mnt/d/Developer/raylib-game/breakout/external/raylib/src/rlgl.h \
+  /root/emsdk/upstream/emscripten/cache/sysroot/include/compat/math.h \
+  /root/emsdk/upstream/emscripten/cache/sysroot/include/math.h \
+  /root/emsdk/upstream/emscripten/cache/sysroot/include/features.h \
+  /root/emsdk/upstream/emscripten/cache/sysroot/include/bits/alltypes.h \
+  /root/emsdk/upstream/lib/clang/24/include/float.h \
+  /root/emsdk/upstream/emscripten/cache/sysroot/include/float.h \
+  /root/emsdk/upstream/lib/clang/24/include/__float_header_macro.h \
+  /root/emsdk/upstream/lib/clang/24/include/__float_float.h \
+  /root/emsdk/upstream/lib/clang/24/include/__float_infinity_nan.h \
+  /root/emsdk/upstream/emscripten/cache/sysroot/include/compat/stdlib.h \
+  /root/emsdk/upstream/emscripten/cache/sysroot/include/stdlib.h \
+  /root/emsdk/upstream/emscripten/cache/sysroot/include/alloca.h

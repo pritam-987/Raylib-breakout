@@ -1,0 +1,11 @@
+/mnt/d/Developer/raylib-game/breakout/deps/web/lib/libraylib.a
+/mnt/d/Developer/raylib-game/breakout/deps/web/include/raylib.h
+/mnt/d/Developer/raylib-game/breakout/deps/web/include/rcamera.h
+/mnt/d/Developer/raylib-game/breakout/deps/web/include/rlgl.h
+/mnt/d/Developer/raylib-game/breakout/deps/web/include/raymath.h
+/mnt/d/Developer/raylib-game/breakout/deps/web/lib/pkgconfig/raylib.pc
+/mnt/d/Developer/raylib-game/breakout/deps/web/lib/cmake/raylib/raylib-config-version.cmake
+/mnt/d/Developer/raylib-game/breakout/deps/web/lib/cmake/raylib/raylib-config-version.cmake
+/mnt/d/Developer/raylib-game/breakout/deps/web/lib/cmake/raylib/raylib-config.cmake
+/mnt/d/Developer/raylib-game/breakout/deps/web/lib/cmake/raylib/raylib-targets.cmake
+/mnt/d/Developer/raylib-game/breakout/deps/web/lib/cmake/raylib/raylib-targets-noconfig.cmake

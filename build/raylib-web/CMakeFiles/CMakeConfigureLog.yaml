@@ -1,0 +1,85 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/local/lib/python3.10/dist-packages/cmake/data/share/cmake-3.30/Modules/CMakeDetermineSystem.cmake:200 (message)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      The target system is: Emscripten - 1 - x86
+      The host system is: Linux - 6.18.58.1-microsoft-standard-WSL2 - x86_64
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/lib/python3.10/dist-packages/cmake/data/share/cmake-3.30/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/local/lib/python3.10/dist-packages/cmake/data/share/cmake-3.30/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/local/lib/python3.10/dist-packages/cmake/data/share/cmake-3.30/Modules/CheckCCompilerFlag.cmake:51 (cmake_check_compiler_flag)"
+      - "cmake/AddIfFlagCompiles.cmake:3 (CHECK_C_COMPILER_FLAG)"
+      - "cmake/CompilerFlags.cmake:5 (add_if_flag_compiles)"
+      - "CMakeLists.txt:26 (include)"
+    checks:
+      - "Performing Test COMPILER_HAS_THOSE_TOGGLES"
+    directories:
+      source: "/mnt/d/Developer/raylib-game/breakout/build/raylib-web/CMakeFiles/CMakeScratch/TryCompile-Izfjbi"
+      binary: "/mnt/d/Developer/raylib-game/breakout/build/raylib-web/CMakeFiles/CMakeScratch/TryCompile-Izfjbi"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/root/emsdk/upstream/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/root/emsdk/upstream/emscripten/cmake/Modules;/root/emsdk/upstream/emscripten/cmake/Modules;/root/emsdk/upstream/emscripten/cmake/Modules;/root/emsdk/upstream/emscripten/cmake/Modules;/root/emsdk/upstream/emscripten/cmake/Modules;/mnt/d/Developer/raylib-game/breakout/external/raylib/cmake"
+    buildResult:
+      variable: "COMPILER_HAS_THOSE_TOGGLES"
+      cached: true
+      stdout: |
+        Change Dir: '/mnt/d/Developer/raylib-game/breakout/build/raylib-web/CMakeFiles/CMakeScratch/TryCompile-Izfjbi'
+        
+        Run Build Command(s): /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_cf851/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_cf851.dir/build.make CMakeFiles/cmTC_cf851.dir/build
+        gmake[1]: Entering directory '/mnt/d/Developer/raylib-game/breakout/build/raylib-web/CMakeFiles/CMakeScratch/TryCompile-Izfjbi'
+        Building C object CMakeFiles/cmTC_cf851.dir/src.c.o
+        /root/emsdk/upstream/emscripten/emcc -DCOMPILER_HAS_THOSE_TOGGLES  -Werror=pointer-arith -MD -MT CMakeFiles/cmTC_cf851.dir/src.c.o -MF CMakeFiles/cmTC_cf851.dir/src.c.o.d -o CMakeFiles/cmTC_cf851.dir/src.c.o -c /mnt/d/Developer/raylib-game/breakout/build/raylib-web/CMakeFiles/CMakeScratch/TryCompile-Izfjbi/src.c
+        Linking C executable cmTC_cf851.js
+        /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -E cmake_link_script CMakeFiles/cmTC_cf851.dir/link.txt --verbose=1
+        /root/emsdk/upstream/emscripten/emcc CMakeFiles/cmTC_cf851.dir/src.c.o -o cmTC_cf851.js
+        gmake[1]: Leaving directory '/mnt/d/Developer/raylib-game/breakout/build/raylib-web/CMakeFiles/CMakeScratch/TryCompile-Izfjbi'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/lib/python3.10/dist-packages/cmake/data/share/cmake-3.30/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/local/lib/python3.10/dist-packages/cmake/data/share/cmake-3.30/Modules/CheckCSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "cmake/LibraryConfigurations.cmake:21 (check_c_source_compiles)"
+      - "cmake/LibraryConfigurations.cmake:265 (raylib_check_libatomic_required)"
+      - "src/CMakeLists.txt:57 (include)"
+    checks:
+      - "Performing Test RAYLIB_ATOMICS_WITHOUT_LIBATOMIC"
+    directories:
+      source: "/mnt/d/Developer/raylib-game/breakout/build/raylib-web/CMakeFiles/CMakeScratch/TryCompile-Hiiaql"
+      binary: "/mnt/d/Developer/raylib-game/breakout/build/raylib-web/CMakeFiles/CMakeScratch/TryCompile-Hiiaql"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "/root/emsdk/upstream/emscripten/emscan-deps"
+      CMAKE_C_FLAGS: "-fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith "
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/root/emsdk/upstream/emscripten/cmake/Modules;/root/emsdk/upstream/emscripten/cmake/Modules;/root/emsdk/upstream/emscripten/cmake/Modules;/root/emsdk/upstream/emscripten/cmake/Modules;/root/emsdk/upstream/emscripten/cmake/Modules;/mnt/d/Developer/raylib-game/breakout/external/raylib/cmake"
+    buildResult:
+      variable: "RAYLIB_ATOMICS_WITHOUT_LIBATOMIC"
+      cached: true
+      stdout: |
+        Change Dir: '/mnt/d/Developer/raylib-game/breakout/build/raylib-web/CMakeFiles/CMakeScratch/TryCompile-Hiiaql'
+        
+        Run Build Command(s): /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_8c24a/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_8c24a.dir/build.make CMakeFiles/cmTC_8c24a.dir/build
+        gmake[1]: Entering directory '/mnt/d/Developer/raylib-game/breakout/build/raylib-web/CMakeFiles/CMakeScratch/TryCompile-Hiiaql'
+        Building C object CMakeFiles/cmTC_8c24a.dir/src.c.o
+        /root/emsdk/upstream/emscripten/emcc -DRAYLIB_ATOMICS_WITHOUT_LIBATOMIC  -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith   -std=gnu99 -MD -MT CMakeFiles/cmTC_8c24a.dir/src.c.o -MF CMakeFiles/cmTC_8c24a.dir/src.c.o.d -o CMakeFiles/cmTC_8c24a.dir/src.c.o -c /mnt/d/Developer/raylib-game/breakout/build/raylib-web/CMakeFiles/CMakeScratch/TryCompile-Hiiaql/src.c
+        Linking C executable cmTC_8c24a.js
+        /usr/local/lib/python3.10/dist-packages/cmake/data/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8c24a.dir/link.txt --verbose=1
+        /root/emsdk/upstream/emscripten/emcc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith   CMakeFiles/cmTC_8c24a.dir/src.c.o -o cmTC_8c24a.js
+        gmake[1]: Leaving directory '/mnt/d/Developer/raylib-game/breakout/build/raylib-web/CMakeFiles/CMakeScratch/TryCompile-Hiiaql'
+        
+      exitCode: 0
+...
