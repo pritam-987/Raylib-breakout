@@ -17,7 +17,27 @@ https://pritam-is-a-rockstar.itch.io/breakout
 - Press P to pause/unpause the game.
 - Play in full screen.
 
-## License
 
-GOLD GOLD GOLD
-﻿# Raylib-breakout
+## Getting Started
+
+### Dependencies
+* Linux
+* make
+* gcc
+
+### Executing program
+
+* How to run the program
+```
+git clone https://github.com/pritam-987/Raylib-breakout.git
+
+cd Raylib-breakout
+```
+* run
+```
+make 
+./main
+```
+
+## License
+MIT
