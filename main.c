@@ -1,5 +1,9 @@
 #include "include/raylib.h"
 
+#ifdef PLATFORM_WEB
+    #include <emscripten/emscripten.h>
+#endif /* ifdef PLATFORM_WEB */
+
 typedef struct{
     float radius;
     int x;
@@ -14,53 +18,105 @@ typedef struct{
 }Bricks;
 
 
+const int screenWidth = 800;
+const int screenHeight = 600;
+const int maxBricks = 100;
+
 Bricks brick[10][10] = {0};
+
+float velocity = 0;
+bool pause = true;
+int score = 0;
+int highScore = 0;
+int lives = 3;
+bool wonPlayed = false;
+bool gameOver = false;
+
+Rectangle player = {
+    .x = (screenWidth / 2.0f),
+    .y = 590,
+    .width = 50,
+    .height = 15
+    };
+
+Circle circle = {
+    .radius = 6,
+    .speed = {.x = 200.0f, .y = 200.0f},
+    .x = (screenWidth / 2),
+    .y = (screenHeight / 2)
+};
+
+Sound fail;
+Sound won;
+Sound hit;
+Sound impact;
 
 void DrawBricks(void);
 void InitBricks(void);
+void UpdateGame(void);
+void ResetGame(void);
 
 int main(void){
-
-    const int screenWidth = 800;
-    const int screenHeight = 600;
-    const int maxBricks = 100;
-    float velocity = 0;
-    bool pause = true;
-    int score = 0;
-    int lives = 3;
 
     InitWindow(screenWidth, screenHeight, "breakout");
 
     InitAudioDevice();
 
     SetTargetFPS(60);
-
     InitBricks();
+    fail = LoadSound("sounds/fail.wav");
+    won = LoadSound("sounds/powerup.wav");
+    hit = LoadSound("sounds/laser_hit.wav");
+    impact = LoadSound("sounds/impact.wav");
 
-    Rectangle player = {
-        .x = (screenWidth / 2.0f),
-        .y = 590,
-        .width = 50,
-        .height = 15
-        };
-    
-    Circle circle = {
-        .radius = 6,
-        .speed = {.x = 200.0f, .y = 200.0f},
-        .x = (screenWidth / 2),
-        .y = (screenHeight / 2)
-    };
+    #ifdef PLATFORM_WEB
+       emscripten_set_main_loop(UpdateGame, 0, 1); 
+    #else 
+        while (!WindowShouldClose()) {
+            UpdateGame();
+        }
+        UnloadSound(fail);
+        UnloadSound(hit);
+        UnloadSound(won);
+        UnloadSound(impact);
 
-    Sound fail = LoadSound("sounds/fail.wav");
-    Sound won = LoadSound("sounds/powerup.wav");
-    Sound hit = LoadSound("sounds/laser_hit.wav");
-    Sound impact = LoadSound("sounds/impact.wav");
+        CloseAudioDevice();
 
+        CloseWindow();        
+    #endif /* ifdef PLATFORM_WEB */
+    return 0;
+}
 
+void InitBricks(void){
+    int gap = 5;
 
+    for (int i = 0; i < 10; i++){
+        for (int j = 0; j<10; j++){
+            brick[i][j].rec = (Rectangle){
+                j * (60 + gap) ,
+                i * (10+ gap) + 60,
+                60, 10 
+            };
+            brick[i][j].is_active = true;
+        }
+    }
+
+}
+
+void DrawBricks(void){
+
+    for (int i = 0; i < 10; i++){
+        for (int j = 0; j<10; j++){
+            if (brick[i][j].is_active){
+                DrawRectangle(brick[i][j].rec.x, brick[i][j].rec.y, brick[i][j].rec.width, brick[i][j].rec.height, GREEN);
+            }
+
+        }
+    }
+
+}
+void UpdateGame(void){
     // Main game loop
-    while (!WindowShouldClose())
-    {
         float dt = GetFrameTime();
         
         if (IsKeyPressed(KEY_P)) pause = !pause;
@@ -126,86 +182,72 @@ int main(void){
                 lives -= 1;
                 pause = true;
             }
-
-
+            
         }
-
-
+        if (lives == 0) {
+            gameOver = true;
+        }
+        if (gameOver) {
+            pause;
+            if (IsKeyPressed(KEY_R)) {
+                ResetGame();
+            }
+        }
+        
+        if (score == maxBricks) {
+            if (IsKeyPressed(KEY_R)) {
+                ResetGame();
+            }
+        }
+        
+        if (score > highScore) highScore = score;
 
         // Draw
         BeginDrawing();
-
             ClearBackground(RAYWHITE);
 
             DrawRectangle(player.x, player.y, player.width, player.height, RED);
-            DrawCircle(circle.x, circle.y, circle.radius, BLUE);
+            Color color;
+            if (score <= 10) color = BLUE;
+            if (score <= 100 && score > 10) color = RED;
+            DrawCircle(circle.x, circle.y, circle.radius, color);
             DrawBricks();
-            if (pause) DrawText("paused: press P", 10,10, 25, BLACK);
+            if (pause && !gameOver) DrawText("paused: press P", 10,10, 25, BLACK);
             DrawText(TextFormat("%i", score), screenWidth - 20, 10, 15, BLACK);
             DrawText(TextFormat("lives: %i", lives), screenWidth/2 , 10, 15, BLACK);
 
-            if (lives == 0){
-                DrawText("YOU LOST", screenWidth / 2 , screenHeight / 2, 30, BLACK);
+            if (gameOver){
+                DrawText("YOU LOST", screenWidth / 2 - 100, screenHeight / 2, 30, BLACK);
+                DrawText(TextFormat("High Score: %i", highScore), screenWidth / 2 - 100, screenHeight / 2 - 100, 30, BLACK);
+                DrawText("press [r] to restart", 10,10, 25, BLACK);
                 player.x = (screenWidth / 2.0);
                 player.y = 590;
                 velocity = 0;
-                circle.speed.x = 0;
-                circle.speed.y = 0;
             }
             
             if (score == maxBricks) {
                 DrawText("YOU WON", screenWidth / 2 , screenHeight / 2, 30, BLACK);
-                SetSoundVolume(won, 0.4f);
-                PlaySound(won);
+                if (!wonPlayed) {
+                    SetSoundVolume(won, 0.4f);
+                    PlaySound(won);
+                    wonPlayed = true;
+                }
                 player.x = (screenWidth / 2.0);
                 player.y = 590;
                 velocity = 0;
-                circle.speed.x = 0;
-                circle.speed.y = 0;
             }
             
         EndDrawing();
-    }
-
-    UnloadSound(fail);
-    UnloadSound(hit);
-    UnloadSound(won);
-    UnloadSound(impact);
-        
-    CloseAudioDevice();
-
-    CloseWindow();        
-
-    return 0;
 }
 
-
-void InitBricks(void){
-    int gap = 5;
-
-    for (int i = 0; i < 10; i++){
-        for (int j = 0; j<10; j++){
-            brick[i][j].rec = (Rectangle){
-                j * (60 + gap) + 30,
-                i * (10+ gap) + 60,
-                60, 10 
-            };
-            brick[i][j].is_active = true;
-        }
-    }
-
-}
-
-
-void DrawBricks(void){
-
-    for (int i = 0; i < 10; i++){
-        for (int j = 0; j<10; j++){
-            if (brick[i][j].is_active){
-                DrawRectangle(brick[i][j].rec.x, brick[i][j].rec.y, brick[i][j].rec.width, brick[i][j].rec.height, GREEN);
-            }
-
-        }
-    }
-
+void ResetGame(void){
+    player.x = screenWidth / 2;
+    player.y = 590;
+    pause = true;
+    circle.x = (screenWidth / 2);
+    circle.y = (screenHeight / 2);
+    score = 0;
+    gameOver = false;
+    lives = 3;
+    InitBricks();
 }
