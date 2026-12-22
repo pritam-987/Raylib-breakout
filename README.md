@@ -6,6 +6,11 @@ A Breakout clone for Web in C and Raylib.
 
 This is a simple breakout clone mainly for learning Emscripten.
 
+## Update
+
+- Added Reset and high score.
+- Added portal mode [Yellow indicator] .
+
 ## Screen Shot
 
 <img width="786" height="619" alt="image" src="https://github.com/user-attachments/assets/fd219482-34f9-4441-a86b-06660db93a2f" />
@@ -19,6 +24,7 @@ https://pritam-is-a-rockstar.itch.io/breakout
 - Use A and D for moving the player.
 - Press P to pause/unpause the game.
 - Press R to restart the game.
+- Press SPACE to open portal mode.
 - Play in full screen.
 
 ## Getting Started
